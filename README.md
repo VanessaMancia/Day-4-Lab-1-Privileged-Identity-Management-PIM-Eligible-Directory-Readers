@@ -68,7 +68,7 @@ Assignment type **Eligible**, **Permanently eligible** cleared, start = now, end
 The pre-existing service principal remained unchanged.
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/05-eligible-verified.png" width="750" alt="One eligible row">
+  <img width="716" height="219" alt="image" src="https://github.com/user-attachments/assets/eb8b1fef-94c7-48e5-a809-967255cb428a" />
   <br><em>Figure 1.5 — One eligible assignment with start and end time.</em>
 </p>
 
