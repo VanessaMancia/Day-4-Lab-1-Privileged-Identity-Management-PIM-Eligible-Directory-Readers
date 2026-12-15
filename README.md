@@ -58,7 +58,7 @@ Membership showed Role = Directory Readers and Scope type = Directory.
 Assignment type **Eligible**, **Permanently eligible** cleared, start = now, end = next day.
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/04-eligible-expiring.png" width="750" alt="Eligible with end date">
+  <img width="359" height="302" alt="image" src="https://github.com/user-attachments/assets/bedb733c-9c7e-484e-a379-389796a82202" />
   <br><em>Figure 1.4 — Eligible, not permanent, ends <YYYY-MM-DD HH:MM>.</em>
 </p>
 
