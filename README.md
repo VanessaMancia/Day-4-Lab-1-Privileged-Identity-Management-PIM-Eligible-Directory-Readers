@@ -34,8 +34,7 @@ Eligible assignments was empty. Active assignments contained one pre-existing se
 
 <p align="center">
 <img width="711" height="221" alt="image" src="https://github.com/user-attachments/assets/8a4c83d5-37df-4d05-aae9-a1f35aed07f6" />
-
-  <br><em>Figure 1.1 — Directory Readers assignments before changes; one pre-existing service principal.</em>
+ <br><em>Figure 1.1 — Directory Readers assignments before changes; one pre-existing service principal.</em>
 </p>
 
 ### Step 2 — Select the licensed participant
