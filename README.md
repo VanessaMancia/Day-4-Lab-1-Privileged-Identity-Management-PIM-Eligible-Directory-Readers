@@ -1,59 +1,150 @@
 # Day 4 · Lab 1 — Privileged Identity Management (PIM): Eligible Directory Readers
 
+> **Status:** In progress · **Date:** <YYYY-MM-DD> · **Course:** CyberAndChill SC-300 Hands-On Bootcamp
+
 ## Objective
-Create a time-bound **eligible** Directory Readers assignment for one P2-licensed user, activate it
-for 1 hour with a justification, verify activation in PIM audit, then deactivate it and verify removal.
+
+Create a time-bound **eligible** Directory Readers assignment for one P2-licensed user, have that user
+activate it for one hour with a justification, verify the activation in the PIM audit history, then
+deactivate it and verify the removal.
+
+## Why this matters
+
+Standing admin access is a common attack path. PIM enforces **just-in-time** access: a user who is
+*eligible* holds permission to request a role, not the role itself. Activation is time-boxed, requires
+a justification (and MFA when the role settings require it), and every step is audited.
 
 ## Environment (sanitized)
-| Item | Value |
-|---|---|
-| Tenant | Lab tenant (nonproduction) — IDs redacted |
-| Security Defaults | On |
-| License | Microsoft Entra ID P2 (trial) — 1 seat assigned (participant only) |
-| Configuring account | `<SC300-Lab-Admin or personal GA>` — Privileged Role Administrator |
-| Participant | SC300-Lab-Helpdesk (P2, Authenticator registered) |
-| Role | Directory Readers (built-in, Directory scope) |
 
-## Why this matters (IAM)
-Eligible ≠ active. PIM enforces just-in-time access: the user holds *permission to activate*,
-activation is time-boxed, requires justification/MFA, and every step is audited.
+- **Tenant:** Nonproduction lab tenant (tenant ID redacted)
+- **Security Defaults:** On
+- **Licensing:** Microsoft Entra ID P2 (trial), one seat assigned, to the participant only
+- **Configuring account:** SC300-Lab-Admin (Privileged Role Administrator)
+- **Participant:** SC300-Lab-Helpdesk (P2-licensed, Microsoft Authenticator registered)
+- **Role:** Directory Readers (built-in), Directory scope
+- **Browser setup:** Separate Chrome profiles for the admin and the participant
 
-## Steps performed
-1. Inspected Directory Readers and existing assignments (left the pre-existing service principal untouched).
-2. Added **eligible**, time-bound assignment (start: now, end: +1 day) for the participant only.
-3. Verified the Eligible assignments tab.
-4. As the participant: PIM → My roles → Activate (1 hour, reason recorded, MFA completed).
-5. Verified Active assignments and the audit event *Add member to role completed (PIM activation)*.
-6. Deactivated the role and verified *Remove member from role completed (PIM deactivate)*.
+## Walkthrough
 
-## Evidence
-| Figure | File | Caption |
-|---|---|---|
-| 1.1 | <img width="714" height="206" alt="image" src="https://github.com/user-attachments/assets/a0e893a7-89a2-4875-919c-bb107aa6ab43" />| Built-in Directory Readers role and description |
-| 1.2 | screenshots/day-04/lab-01/02-select-helpdesk-member.png | Exactly one user selected (object type: User) |
-| 1.3 | screenshots/day-04/lab-01/03-membership-scope.png | Role = Directory Readers, Scope = Directory |
-| 1.4 | screenshots/day-04/lab-01/04-eligible-expiring.png | Eligible, not permanent, ends next day |
-| 1.5 | screenshots/day-04/lab-01/05-eligible-verified.png | One eligible row with start/end time |
-| 1.6 | screenshots/day-04/lab-01/06-helpdesk-eligible-activate.png | Participant's My roles → Eligible → Activate |
-| 1.7 | screenshots/day-04/lab-01/07-activation-1hr-reason.png | 1-hour duration with justification |
-| 1.8 | screenshots/day-04/lab-01/08-activated-state.png | Directory Readers Activated; AU role preserved |
-| 1.9 | screenshots/day-04/lab-01/09-audit-activation-success.png | Completed PIM activation audit event |
-| 1.10 | screenshots/day-04/lab-01/10-deactivate-pane.png | Deactivate – Directory Readers confirmation |
-| 1.11 | screenshots/day-04/lab-01/11-au-role-preserved.png | Only the AU-scoped Helpdesk Administrator remains active |
-| 1.12 | screenshots/day-04/lab-01/12-audit-deactivation.png | Completed PIM deactivate audit event |
+### Step 1 — Inspect the Directory Readers role
 
-> Redacted in all screenshots: tenant ID, object IDs, request/correlation IDs, IP addresses, full UPNs.
+As SC300-Lab-Admin, opened **Entra ID → Roles & admins → All roles → Directory Readers**.
+Eligible assignments was empty. Active assignments contained one pre-existing service principal
+(Direct, Assigned, Permanent), which was left untouched. The classic assignments view was used.
+
+<p align="center">
+<img width="711" height="221" alt="image" src="https://github.com/user-attachments/assets/8a4c83d5-37df-4d05-aae9-a1f35aed07f6" />
+
+  <br><em>Figure 1.1 — Directory Readers assignments before changes; one pre-existing service principal.</em>
+</p>
+
+### Step 2 — Select the licensed participant
+
+**Add assignments → Select member(s)**. Searched the participant's exact UPN and confirmed the object
+type was **User** (not the similarly named "Helpdesk" group). One member selected.
+Membership showed Role = Directory Readers and Scope type = Directory.
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/02-select-helpdesk-member.png" width="750" alt="One user selected">
+  <br><em>Figure 1.2 — Exactly one user selected.</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/03-membership-scope.png" width="750" alt="Role and scope">
+  <br><em>Figure 1.3 — Role = Directory Readers, Scope type = Directory.</em>
+</p>
+
+### Step 3 — Make the eligibility expire
+
+Assignment type **Eligible**, **Permanently eligible** cleared, start = now, end = next day.
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/04-eligible-expiring.png" width="750" alt="Eligible with end date">
+  <br><em>Figure 1.4 — Eligible, not permanent, ends <YYYY-MM-DD HH:MM>.</em>
+</p>
+
+### Step 4 — Verify the eligibility
+
+**Eligible assignments → Refresh** showed exactly one row for the participant with a start and end time.
+The pre-existing service principal remained unchanged.
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/05-eligible-verified.png" width="750" alt="One eligible row">
+  <br><em>Figure 1.5 — One eligible assignment with start and end time.</em>
+</p>
+
+### Step 5 — Activate as the participant
+
+In the participant's own browser profile: **ID Governance → Privileged Identity Management → My roles →
+Microsoft Entra roles → Eligible assignments → Activate**. Duration = 1 hour.
+Reason = *SC300 Lab Directory Readers activation and audit verification*. MFA completed privately.
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/06-helpdesk-eligible-activate.png" width="750" alt="Eligible role with Activate link">
+  <br><em>Figure 1.6 — Participant's eligible Directory Readers role with the Activate link.</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/07-activation-1hr-reason.png" width="750" alt="Activation pane">
+  <br><em>Figure 1.7 — One-hour activation with justification.</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/08-activated-state.png" width="750" alt="Activated state">
+  <br><em>Figure 1.8 — Directory Readers Activated; AU-scoped Helpdesk Administrator still assigned separately.</em>
+</p>
+
+### Step 6 — Verify the activation audit event
+
+**PIM → My audit history → Microsoft Entra roles**: *Add member to role completed (PIM activation)*,
+status Success, matching user, role and time.
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/09-audit-activation-success.png" width="750" alt="Activation audit event">
+  <br><em>Figure 1.9 — Completed PIM activation audit event.</em>
+</p>
+
+### Step 7 — Deactivate and verify
+
+**My roles → Active assignments → Directory Readers → Deactivate**. Confirmed the pane named
+Directory Readers and the participant before deactivating. After refresh, only the AU-scoped
+Helpdesk Administrator remained active.
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/10-deactivate-pane.png" width="750" alt="Deactivate pane">
+  <br><em>Figure 1.10 — Deactivate – Directory Readers confirmation.</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/11-au-role-preserved.png" width="750" alt="Only AU role remains">
+  <br><em>Figure 1.11 — Directory Readers removed from Active; AU-scoped role preserved.</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/day-04/lab-01/12-audit-deactivation.png" width="750" alt="Deactivation audit event">
+  <br><em>Figure 1.12 — Completed PIM deactivate audit event.</em>
+</p>
 
 ## Verification
+
 - [ ] Only the P2-licensed participant received the expiring eligibility
-- [ ] Activated for 1 hour with a reason
-- [ ] Active state matches a completed, successful audit event
-- [ ] Deactivation completed and audited
-- [ ] AU-scoped role, unrelated service principal, and P2 allocation preserved
+- [ ] Participant activated Directory Readers for one hour with a reason
+- [ ] Active state matched a completed, successful audit event
+- [ ] Deactivation completed and its audit event was observed
+- [ ] AU-scoped role, pre-existing service principal, and P2 allocation were preserved
 
 ## Cleanup
-- Activation: deactivated (verified)
-- Eligibility: `<kept for Lab 2 until DATE / removed on DATE>`
+
+- **Activation:** Deactivated and verified on <YYYY-MM-DD>
+- **Eligibility:** Kept for Day 4 Lab 2 (access review); removed on <YYYY-MM-DD> after Lab 2
+- **Role settings:** Unchanged (no activation policy edits made to avoid MFA)
 
 ## Lessons learned
--
+
+- <What surprised you, e.g., eligible vs. active, audit timing, MFA on activation>
+- <How this maps to real-world IAM/least-privilege work>
+
+## Privacy note
+
+Tenant IDs, object IDs, request/correlation IDs, IP addresses, and full UPNs are blurred in all
+screenshots. No credentials, MFA codes, or tokens appear in this repository.
