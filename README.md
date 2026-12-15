@@ -79,12 +79,12 @@ Microsoft Entra roles → Eligible assignments → Activate**. Duration = 1 hour
 Reason = *SC300 Lab Directory Readers activation and audit verification*. MFA completed privately.
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/06-helpdesk-eligible-activate.png" width="750" alt="Eligible role with Activate link">
+  <img width="731" height="203" alt="image" src="https://github.com/user-attachments/assets/3a5a66d6-7e7d-4dc3-86db-56e18b61b22e" />
   <br><em>Figure 1.6 — Participant's eligible Directory Readers role with the Activate link.</em>
 </p>
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/07-activation-1hr-reason.png" width="750" alt="Activation pane">
+  <img width="719" height="205" alt="image" src="https://github.com/user-attachments/assets/62d92195-2fe0-4fb9-94c7-b9387aaf4aa4" />
   <br><em>Figure 1.7 — One-hour activation with justification.</em>
 </p>
 
