@@ -49,7 +49,7 @@ Membership showed Role = Directory Readers and Scope type = Directory.
 </p>
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/03-membership-scope.png" width="750" alt="Role and scope">
+  <img width="397" height="365" alt="image" src="https://github.com/user-attachments/assets/0ba128eb-ecb9-45f3-be51-7373c181b529" />
   <br><em>Figure 1.3 — Role = Directory Readers, Scope type = Directory.</em>
 </p>
 
