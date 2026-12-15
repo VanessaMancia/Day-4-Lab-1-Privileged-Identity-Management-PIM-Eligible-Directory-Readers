@@ -89,7 +89,7 @@ Reason = *SC300 Lab Directory Readers activation and audit verification*. MFA co
 </p>
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/08-activated-state.png" width="750" alt="Activated state">
+  <img width="722" height="215" alt="image" src="https://github.com/user-attachments/assets/e871bebf-8b5d-4ae6-9f89-a1699e94dab5" />
   <br><em>Figure 1.8 — Directory Readers Activated; AU-scoped Helpdesk Administrator still assigned separately.</em>
 </p>
 
