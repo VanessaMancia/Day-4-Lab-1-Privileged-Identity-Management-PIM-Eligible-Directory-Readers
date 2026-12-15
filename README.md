@@ -44,7 +44,7 @@ type was **User** (not the similarly named "Helpdesk" group). One member selecte
 Membership showed Role = Directory Readers and Scope type = Directory.
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/02-select-helpdesk-member.png" width="750" alt="One user selected">
+  <<img width="718" height="226" alt="image" src="https://github.com/user-attachments/assets/c596f4f9-1e11-4adf-a4e5-709f6acc8d53" />
   <br><em>Figure 1.2 — Exactly one user selected.</em>
 </p>
 
