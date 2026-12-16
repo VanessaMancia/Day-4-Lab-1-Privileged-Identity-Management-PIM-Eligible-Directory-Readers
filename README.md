@@ -120,7 +120,7 @@ Helpdesk Administrator remained active.
 </p>
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/12-audit-deactivation.png" width="750" alt="Deactivation audit event">
+  <img width="722" height="242" alt="image" src="https://github.com/user-attachments/assets/718db5ac-7594-43b4-b21b-5eeb2d7ce3c6" />
   <br><em>Figure 1.12 — Completed PIM deactivate audit event.</em>
 </p>
 
