@@ -99,7 +99,7 @@ Reason = *SC300 Lab Directory Readers activation and audit verification*. MFA co
 status Success, matching user, role and time.
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/09-audit-activation-success.png" width="750" alt="Activation audit event">
+  <img width="718" height="138" alt="image" src="https://github.com/user-attachments/assets/466f3cc9-c3e9-4c40-92a3-791e1bb81ed3" />
   <br><em>Figure 1.9 — Completed PIM activation audit event.</em>
 </p>
 
@@ -110,12 +110,12 @@ Directory Readers and the participant before deactivating. After refresh, only t
 Helpdesk Administrator remained active.
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/10-deactivate-pane.png" width="750" alt="Deactivate pane">
+  <img width="294" height="625" alt="image" src="https://github.com/user-attachments/assets/23b0dd5b-ff87-4cbc-8c94-c47b616d6522" />
   <br><em>Figure 1.10 — Deactivate – Directory Readers confirmation.</em>
 </p>
 
 <p align="center">
-  <img src="screenshots/day-04/lab-01/11-au-role-preserved.png" width="750" alt="Only AU role remains">
+  <img width="718" height="193" alt="image" src="https://github.com/user-attachments/assets/e99b882d-cbd6-476d-9fcb-5796a381f314" />
   <br><em>Figure 1.11 — Directory Readers removed from Active; AU-scoped role preserved.</em>
 </p>
 
