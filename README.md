@@ -140,8 +140,7 @@ Helpdesk Administrator remained active.
 
 ## Lessons learned
 
-- <What surprised you, e.g., eligible vs. active, audit timing, MFA on activation>
-- <How this maps to real-world IAM/least-privilege work>
+- Eligible vs Active is whether you have to activate first.  
 
 ## Privacy note
 
