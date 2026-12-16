@@ -134,7 +134,7 @@ Helpdesk Administrator remained active.
 
 ## Cleanup
 
-- **Activation:** Deactivated and verified on <YYYY-MM-DD>
+- **Activation:** Deactivated and verified on 2026-12-15 at 5:02 PM.
 - **Eligibility:** Kept for Day 4 Lab 2 (access review); removed on <YYYY-MM-DD> after Lab 2
 - **Role settings:** Unchanged (no activation policy edits made to avoid MFA)
 
